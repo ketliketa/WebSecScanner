@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analizues i Sigurisë së Faqeve Web</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <h1>Analizues i Sigurisë së Faqeve Web</h1>
+      <p class="tagline">Kontrolloni HTTPS, headers sigurie dhe praninë e politikës së privatësisë</p>
+    </header>
+
+    <main class="main">
+      <section class="input-section card">
+        <label for="url">URL e faqes për të analizuar</label>
+        <div class="input-row">
+          <input type="url" id="url" placeholder="https://shembull.com" autocomplete="url">
+          <button type="button" id="analyze" class="btn">Analizo</button>
+        </div>
+        <p class="hint">Vendosni adresën e plotë të faqes (p.sh. https://example.com)</p>
+      </section>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Duke analizuar faqen…</p>
+      </div>
+
+      <section id="report" class="report-section hidden">
+        <h2>Raporti i analizës</h2>
+        <div class="report-meta">
+          <span id="report-url" class="report-url"></span>
+          <span id="report-date" class="report-date"></span>
+        </div>
+
+        <div class="summary card">
+          <h3>Përmbledhje</h3>
+          <div class="score-row">
+            <div class="score-item passed">
+              <span id="score-passed" class="score-num">0</span>
+              <span>Pika të forta</span>
+            </div>
+            <div class="score-item warnings">
+              <span id="score-warnings" class="score-num">0</span>
+              <span>Paralajmërime</span>
+            </div>
+          </div>
+          <ul id="recommendations" class="recommendations"></ul>
+        </div>
+
+        <div class="card">
+          <h3>HTTPS / SSL</h3>
+          <div id="ssl-result" class="result-box"></div>
+        </div>
+
+        <div class="card">
+          <h3>Headers të sigurisë</h3>
+          <div id="headers-result" class="headers-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Politika e privatësisë / Kushtet e përdorimit</h3>
+          <div id="privacy-result" class="privacy-links"></div>
+        </div>
+      </section>
+
+      <div id="error" class="error-message hidden"></div>
+    </main>
+
+    <footer class="footer">
+      <p>Ky mjet bën një kontroll bazë. Për audit të plotë sigurie konsultohu me specialistë.</p>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
